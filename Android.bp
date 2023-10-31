@@ -96,7 +96,7 @@ cc_test {
       "libpjc_third_party_libabsl",
     ],
     cflags: ["-Wno-unused-parameter"],
-    test_suites: ["general-tests"]
+    test_suites: ["general-tests"],
 }
 
 // This test times out.
