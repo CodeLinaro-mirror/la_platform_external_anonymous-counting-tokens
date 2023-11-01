@@ -36,6 +36,7 @@ cc_library_static {
       "act/act_v0/act_v0.cc",
       "act/act_v0/act_v0.proto",
       "act/act_v0/parameters.cc",
+      "act/util.proto",
     ],
     shared_libs: [
       "libcrypto",
@@ -62,7 +63,9 @@ cc_library_static {
       misc_undefined: ["bounds"],
     },
     apex_available: ["com.android.adservices", "com.android.extservices",],
-    visibility: ["//packages/modules/AdServices/adservices/service-core"],
+    visibility: [
+    	"//packages/modules/AdServices:__subpackages__",
+    ],
     target: {
 	android: {
 	    whole_static_libs: [
