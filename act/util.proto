@@ -32,3 +32,13 @@ message Transcript {
   TokensResponse tokens_response = 8;
   repeated Token tokens = 9;
 }
+
+message MessagesSet {
+  repeated string message = 1;
+}
+
+message GeneratedTokensRequestProto {
+  repeated bytes fingerprints_bytes = 1;
+  TokensRequest token_request = 2;
+  TokensRequestPrivateState tokens_request_private_state = 3;
+}
