@@ -48,6 +48,9 @@ cc_library_static {
     ],
     cflags: ["-Wno-unused-parameter"],
     export_include_dirs: ["."],
+    include_dirs: [
+      "external/protobuf",
+    ],
     proto: {
       type: "lite",
       export_proto_headers: true,
@@ -56,6 +59,8 @@ cc_library_static {
       ],
       include_dirs: [
         "external/private-join-and-compute",
+        "external/protobuf",
+        
       ]
     },
     sanitize: {
