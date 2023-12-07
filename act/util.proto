@@ -42,3 +42,7 @@ message GeneratedTokensRequestProto {
   TokensRequest token_request = 2;
   TokensRequestPrivateState tokens_request_private_state = 3;
 }
+
+message TokensSet {
+  repeated Token tokens = 1;
+}
