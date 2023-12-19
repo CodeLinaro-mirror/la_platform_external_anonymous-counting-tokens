@@ -10,30 +10,47 @@ license {
     license_text: ["LICENSE"],
 }
 
+filegroup {
+    name: "act-proto",
+    srcs: [
+       "**/*.proto",
+       "act/act.proto",
+    ],
+    visibility: ["//packages/modules/AdServices:__subpackages__"],
+    path: "act",
+}
+
 cc_defaults {
     name: "libact_defaults",
     host_supported: true,
 }
 
-cc_library {
+cc_library_static {
     name: "libact",
     defaults: ["libact_defaults"],
+    min_sdk_version: "30",
+    sdk_version: "current",
+    stl: "libc++_static",    
     srcs: [
       "act/act.proto",
       "act/act_v0/act_v0.cc",
       "act/act_v0/act_v0.proto",
       "act/act_v0/parameters.cc",
+      "act/util.proto",
     ],
     shared_libs: [
       "libcrypto",
       "liblog",
-      "libprotobuf-cpp-lite",
     ],
-    static_libs: [
+    whole_static_libs: [
       "libpjc_crypto",
       "libpjc_third_party_libabsl",
     ],
     cflags: ["-Wno-unused-parameter"],
+    export_include_dirs: ["."],
+    include_dirs: [
+      "external/protobuf",
+    ],
     proto: {
       type: "lite",
       export_proto_headers: true,
@@ -42,19 +59,25 @@ cc_library {
       ],
       include_dirs: [
         "external/private-join-and-compute",
+        "external/protobuf",
+        
       ]
     },
     sanitize: {
       integer_overflow: true,
       misc_undefined: ["bounds"],
     },
+    apex_available: ["com.android.adservices", "com.android.extservices",],
+    visibility: [
+    	"//packages/modules/AdServices:__subpackages__",
+    ],
     target: {
-        android: {
-            sanitize: {
-                cfi: true,
-            },
-        },
-    },
+	android: {
+	    whole_static_libs: [
+	        "libprotobuf-cpp-lite-ndk",
+	    ]
+	}
+    }
 }
 
 cc_test {
