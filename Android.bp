@@ -36,6 +36,7 @@ cc_library_static {
       "act/act_v0/act_v0.cc",
       "act/act_v0/act_v0.proto",
       "act/act_v0/parameters.cc",
+      "act/util.proto",
     ],
     shared_libs: [
       "libcrypto",
@@ -47,6 +48,9 @@ cc_library_static {
     ],
     cflags: ["-Wno-unused-parameter"],
     export_include_dirs: ["."],
+    include_dirs: [
+      "external/protobuf",
+    ],
     proto: {
       type: "lite",
       export_proto_headers: true,
@@ -55,6 +59,8 @@ cc_library_static {
       ],
       include_dirs: [
         "external/private-join-and-compute",
+        "external/protobuf",
+        
       ]
     },
     sanitize: {
@@ -62,7 +68,9 @@ cc_library_static {
       misc_undefined: ["bounds"],
     },
     apex_available: ["com.android.adservices", "com.android.extservices",],
-    visibility: ["//packages/modules/AdServices/adservices/service-core"],
+    visibility: [
+    	"//packages/modules/AdServices:__subpackages__",
+    ],
     target: {
 	android: {
 	    whole_static_libs: [
