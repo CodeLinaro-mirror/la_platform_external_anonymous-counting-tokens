@@ -50,6 +50,7 @@ cc_library_static {
     export_include_dirs: ["."],
     include_dirs: [
       "external/protobuf",
+      "external/protobuf/src",
     ],
     proto: {
       type: "lite",
@@ -60,7 +61,7 @@ cc_library_static {
       include_dirs: [
         "external/private-join-and-compute",
         "external/protobuf",
-        
+        "external/protobuf/src",        
       ]
     },
     sanitize: {
