@@ -97,12 +97,18 @@ message RequestMetadata {
   }
 }
 
+enum AttestationScheme {
+  SCHEME_UNSPECIFIED = 0;
+  SCHEME_X509_CERTIFICATE_CHAIN = 1;
+}
+
 // Authentication for Android devices, an alternative to Gaia.
 message AndroidRequestMetadata {
   // Id of the client owning the device with the given attestation.
   bytes client_id = 1;
   // Android device attestation.
   bytes attestation = 2;
+  AttestationScheme attestation_scheme = 3;
 }
 
 // Client registration request.
@@ -122,6 +128,13 @@ message RegisterClientResponse {
   Timestamp client_params_expiry = 2;
   // The time after which the client needs to reregister params.
   Timestamp client_reregister_expiry = 3;
+}
+
+message GetKeyAttestationChallengeResponse {
+  // Transparently passed KA Challenge from KAVS
+  bytes attestation_challenge = 1;
+  // Timestamp of challenge expiration; given and managed by KAVS.
+  Timestamp expiry = 2;
 }
 
 // Request to get tokens.
