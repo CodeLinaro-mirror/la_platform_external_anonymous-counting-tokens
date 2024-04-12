@@ -13,8 +13,7 @@ license {
 filegroup {
     name: "act-proto",
     srcs: [
-       "**/*.proto",
-       "act/act.proto",
+        "act/**/*.proto",
     ],
     visibility: ["//packages/modules/AdServices:__subpackages__"],
     path: "act",
