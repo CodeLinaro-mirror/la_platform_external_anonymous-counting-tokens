@@ -21,6 +21,9 @@
 #include <utility>
 #include <vector>
 
+// ANDROID: Not sure how upstream worked without this header
+#include <absl/strings/str_cat.h>
+
 #include <google/protobuf/io/zero_copy_stream_impl_lite.h>
 #include "act/act.pb.h"
 #include "act/act_v0/act_v0.pb.h"
