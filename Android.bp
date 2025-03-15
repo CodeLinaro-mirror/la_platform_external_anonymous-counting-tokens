@@ -1,5 +1,5 @@
 package {
-    default_visibility : ["//visibility:private"],
+    default_visibility: ["//visibility:private"],
     default_applicable_licenses: ["libact_license"],
 }
 
@@ -29,74 +29,77 @@ cc_library_static {
     defaults: ["libact_defaults"],
     min_sdk_version: "30",
     sdk_version: "current",
-    stl: "libc++_static",    
+    stl: "libc++_static",
     srcs: [
-      "act/act.proto",
-      "act/act_v0/act_v0.cc",
-      "act/act_v0/act_v0.proto",
-      "act/act_v0/parameters.cc",
-      "act/util.proto",
+        "act/act.proto",
+        "act/act_v0/act_v0.cc",
+        "act/act_v0/act_v0.proto",
+        "act/act_v0/parameters.cc",
+        "act/util.proto",
     ],
     shared_libs: [
-      "libcrypto",
-      "liblog",
+        "libcrypto",
+        "liblog",
     ],
     whole_static_libs: [
-      "libpjc_crypto",
-      "libpjc_third_party_libabsl",
+        "libpjc_crypto",
+        "libabsl",
     ],
     cflags: ["-Wno-unused-parameter"],
     export_include_dirs: ["."],
     include_dirs: [
-      "external/protobuf",
-      "external/protobuf/src",
+        "external/protobuf",
+        "external/protobuf/src",
     ],
     proto: {
-      type: "lite",
-      export_proto_headers: true,
-      local_include_dirs: [
-        ".",
-      ],
-      include_dirs: [
-        "external/private-join-and-compute",
-        "external/protobuf",
-        "external/protobuf/src",        
-      ]
+        type: "lite",
+        export_proto_headers: true,
+        local_include_dirs: [
+            ".",
+        ],
+        include_dirs: [
+            "external/private-join-and-compute",
+            "external/protobuf",
+            "external/protobuf/src",
+        ],
     },
     sanitize: {
-      integer_overflow: true,
-      misc_undefined: ["bounds"],
+        integer_overflow: true,
+        misc_undefined: ["bounds"],
     },
-    apex_available: ["com.android.adservices", "com.android.extservices",],
+    apex_available: [
+        "com.android.adservices",
+        "com.android.extservices",
+    ],
     visibility: [
-    	"//packages/modules/AdServices:__subpackages__",
+        "//packages/modules/AdServices:__subpackages__",
     ],
     target: {
-	android: {
-	    whole_static_libs: [
-	        "libprotobuf-cpp-lite-ndk",
-	    ]
-	}
-    }
+        android: {
+            whole_static_libs: [
+                "libprotobuf-cpp-lite-ndk",
+            ],
+        },
+    },
 }
 
 cc_test {
     name: "libact_fake_act_test",
     defaults: ["libact_defaults"],
     srcs: [
-      "act/fake_act.cc",
-      "act/fake_act_test.cc",
+        "act/fake_act.cc",
+        "act/fake_act_test.cc",
     ],
     shared_libs: [
-      "libcrypto",
-      "liblog",
-      "libprotobuf-cpp-lite",
+        "libcrypto",
+        "liblog",
+        "libprotobuf-cpp-lite",
     ],
     static_libs: [
-      "libpjc_crypto",
-      "libact",
-      "libgmock",
-      "libpjc_third_party_libabsl",
+        "libpjc_crypto",
+        "libact",
+        "libgmock",
+        "libabsl",
     ],
     cflags: ["-Wno-unused-parameter"],
 }
@@ -105,18 +108,18 @@ cc_test {
     name: "libact_test",
     defaults: ["libact_defaults"],
     srcs: [
-      "act/act_v0/act_v0_test.cc",
+        "act/act_v0/act_v0_test.cc",
     ],
     shared_libs: [
-      "libcrypto",
-      "liblog",
-      "libprotobuf-cpp-lite",
+        "libcrypto",
+        "liblog",
+        "libprotobuf-cpp-lite",
     ],
     static_libs: [
-      "libpjc_crypto",
-      "libact",
-      "libgmock",
-      "libpjc_third_party_libabsl",
+        "libpjc_crypto",
+        "libact",
+        "libgmock",
+        "libabsl",
     ],
     cflags: ["-Wno-unused-parameter"],
     test_suites: ["general-tests"],
@@ -128,18 +131,18 @@ cc_test {
     defaults: ["libact_defaults"],
     enabled: false,
     srcs: [
-      "act/act_v0/parameters_test.cc",
+        "act/act_v0/parameters_test.cc",
     ],
     shared_libs: [
-      "libcrypto",
-      "liblog",
-      "libprotobuf-cpp-lite",
+        "libcrypto",
+        "liblog",
+        "libprotobuf-cpp-lite",
     ],
     static_libs: [
-      "libpjc_crypto",
-      "libact",
-      "libgmock",
-      "libpjc_third_party_libabsl",
+        "libpjc_crypto",
+        "libact",
+        "libgmock",
+        "libabsl",
     ],
     cflags: ["-Wno-unused-parameter"],
 }
